@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+
+        body {
+            background-color: hsla(180, 4%, 87%, 0.614);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .container h2 {
+            margin-bottom: 20px;
+            color: #1b2a4e;
+            font-size: 24px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .input-box input,
+        .input-box select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-box input:focus,
+        .input-box select:focus {
+            border-color: #1b2a4e;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1b2a4e;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #385a9e;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Book Appointment</h2>
+
+        <form id="appointmentForm">
+            <div class="input-box">
+                <label>Select Doctor</label>
+                <select id="doctorSelect" required></select>
+            </div>
+
+            <div class="input-box">
+                <label>Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="input-box">
+                <label>Time</label>
+                <input type="time" id="time" required>
+            </div>
+
+            <div class="input-box">
+                <label>Reason</label>
+                <input type="text" id="reason" placeholder="e.g Consultation" required>
+            </div>
+
+            <button type="submit">Book Appointment</button>
+        </form>
+    </div>
+    <script>
+        const supabaseUrl = "https://gqyhkccupbeudenvsdsf.supabase.co";
+        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxeWhrY2N1cGJldWRlbnZzZHNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1MDgyMjgsImV4cCI6MjA5MTA4NDIyOH0.C6dtGH1277KKiMBpXtWSxRY9JQrfbbo7eYKIgomoap8";
+        const client = supabase.createClient(supabaseUrl, supabaseKey);
+        async function loadDoctors() {
+        const { data, error } = await client
+            .from("doctors")
+            .select("id, name, surname");
+
+        if (error) {
+            console.log(error);
+            return;
+        }
+
+        const select = document.getElementById("doctorSelect");
+        select.innerHTML = '<option value="">Select Doctor</option>';
+
+        data.forEach(doc => {
+            const option = document.createElement("option");
+            option.value = doc.id;
+            option.textContent = "Dr. " + doc.name + " " + doc.surname;
+            select.appendChild(option);
+        });
+        }
+
+        document.getElementById("appointmentForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const doctor_id = document.getElementById("doctorSelect").value;
+        const date = document.getElementById("date").value;
+        const time = document.getElementById("time").value;
+        const reason = document.getElementById("reason").value;
+
+        // 🔥 Get logged-in patient
+        const { data: { user } } = await client.auth.getUser();
+
+        if (!user) {
+            alert("You must be logged in");
+            return;
+        }
+
+        // 🔥 Get patient info
+        const { data: patient } = await client
+            .from("patients")
+            .select("*")
+            .eq("id", user.id)
+            .single();
+
+        if (!patient) {
+            alert("Patient not found");
+            return;
+        }
+
+        const { data: existing } = await client
+        .from("appointments")
+        .select("*")
+        .eq("doctor_id", doctor_id)
+        .eq("date", date)
+        .eq("time", time)
+        .maybeSingle();
+
+    if (existing) {
+        alert("This time slot is already booked");
+        return;
+    }
+
+        // 🔥 Insert appointment
+        const { error } = await client
+            .from("appointments")
+            .insert([
+                {
+                    doctor_id,
+                    patient_id: user.id,
+                    patient_name: patient.name + " " + patient.surname,
+                    date,
+                    time,
+                    reason,
+                    status: "pending"
+                }
+            ]);
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        alert("Appointment booked successfully!");
+        window.location.href = "Patient-Dashboard.html";
+
+        document.getElementById("appointmentForm").reset();
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+    loadDoctors();
+    });
+    </script>
+</body>
+</html>
+

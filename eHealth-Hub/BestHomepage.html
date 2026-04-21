@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Homepage</title>
+
+        <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Roboto", sans-serif;
+        }
+
+        body{
+            
+            background-color: hsla(180, 4%, 87%, 0.614);
+        }
+
+        .Heading{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            background:white;
+            padding:15px 30px;
+            position:relative;
+            width:100%;
+            top:0;
+            z-index:100;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .slogan1{
+            font-size:2rem;
+            color:#0b1c3d;
+        }
+
+        .slogan3{
+            color:green;
+            
+        }
+
+
+        .NaviBar{
+            display:flex;
+            list-style:none;
+            background-color:#1b2a4e;
+            padding: 1.5rem 0 1.5rem 0;
+            margin-top:100px;
+            flex-wrap:wrap;
+        }
+
+        .NaviBar li a{
+            font-size: 1.4rem;
+            color:white;
+            padding:14px 18px;
+            display:block;
+            text-decoration:none;
+            transition: background-color 0.5s ease-in-out;
+        }
+
+        .NaviBar li a:hover{
+            background:white;
+            color:black;
+            border-radius: 10px;
+        }
+
+
+        .ConnectInfo{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-top:20px;
+            padding:40px;
+            background:rgba(25, 100, 59, 0.8);
+            color:white;
+            flex-wrap:wrap;
+        }
+
+        .gallery1 img{
+            width:100%;
+            max-width:800px;
+            border-radius:15px;
+        }
+
+        .answer{
+            font-size:20px;
+            max-width:500px;
+            line-height:1.6;
+            text-align:center;
+        }
+
+
+        .vid{
+            display: flex;
+            width: 100%;
+            margin-top: 75px;
+        }
+
+       
+        .side-img{
+            width: 25%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+       
+        .center-video{
+            width: 50%;
+            position: relative;
+        }
+
+        .center-video video{
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .phakathi{
+            position: absolute;
+            transform: translateX(1%);
+            text-align: center;
+            margin-top: 0.2rem;
+            min-width: 30%;
+            min-height: 20vh;
+            color: white;
+            background: rgba(165, 156, 156, 0.5);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        @media(max-width:768px){
+            .vid{
+                flex-direction: column;
+            }
+
+            .side-img,
+            .center-video,
+            .center-video video{
+                width: 100%;
+                height: auto;
+            }
+
+            .phakathi{
+                position: static;
+                transform: none;
+                margin-bottom: 10px;
+            }
+        }
+
+        .questions, .pp{
+            margin:50px auto;
+            max-width:800px;
+            text-align:center;
+        }
+        .questions{
+            margin-top: 50px;
+            text-align: center;
+        }
+
+       
+        .pp{
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .pp details{
+            display: inline-block;
+        }
+
+
+        .qs{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: rgba(48, 47, 47, 0.9);
+            line-height: 1.6;
+        }
+
+  
+        details summary{
+            cursor: pointer;
+            list-style: none;
+        }
+
+        details summary::-webkit-details-marker{
+            display: none;
+        }
+
+       
+        details img{
+            transition: 0.3s;
+        }
+
+        details img:hover{
+            transform: scale(1.05);
+        }
+
+        details summary{
+            cursor: pointer;
+            list-style: none;
+        }
+
+        details summary::-webkit-details-marker{
+            display:none;
+        }
+
+        .qs{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+      
+        .footer5{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:space-between;
+            background:#0b1c3d;
+            color:white;
+            padding:30px;
+        }
+
+        .footer5 nav, .footer5 div{
+            margin:10px;
+        }
+
+        .footer5 a{
+            color:white;
+            margin-left: 2rem;
+            text-decoration:none;
+        }
+
+        .footer5 a:hover{
+            text-decoration:underline;
+        }
+        .footer5 nav .follow{
+            margin-bottom: 1rem;
+        }
+        .footer5  h4 ,.footer5 nav div a{
+            font-size: 1.3rem;
+            margin-bottom: 1.3rem;
+            
+        }
+        .footer5 nav div a:hover{
+            text-decoration: none;
+            background-color:white ;
+            padding: 5px;
+            color: black;
+            border-radius: 10px;
+        }
+        .footer5 p{
+            
+            font-size: 1.2rem;
+        }
+
+        .rights{
+            text-align:center;
+            background:#06122b;
+            color:white;
+            padding:10px;
+        }
+        @media(max-width:768px){
+
+            .Heading{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .NaviBar{
+                flex-direction:column;
+                align-items:center;
+            }
+
+            .ConnectInfo{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .vid{
+                flex-direction:column;
+            }
+
+            .side-img{
+                width:100%;
+                height:auto;
+            }
+        }
+
+        </style>
+    </head>
+
+    <body>
+        <header class="Heading">
+            <div class="logos">
+                <img src="LOGO.jpg" width="70">
+            </div>
+            <div>
+                <h1 class="slogan1">e-Health Connect</h1>
+                <h3 class="slogan3">health-care made easier for you</h3>
+            </div>
+        </header>
+        <ul class="NaviBar">
+            <li><a href="BestHomepage.html">Home</a></li>
+            <li><a href="About-Us.html">About Us</a></li> 
+            <li><a href="Contact-Us.html">Contact Us</a></li>
+            
+            <li><a href="doctorLogin.html">Doctor Login</a></li>
+            <li><a href="patientsLogin.html">Patient Login</a></li>
+        </ul>
+
+  
+        <section>
+            <nav class="ConnectInfo">
+
+                <div class="gallery1">
+                    <img src="onlinedc.png">
+                </div>
+
+                <div class="answer">
+                    <b style="font-size: 1.5rem;">e-Health connect</b> is a digital healthcare platform designed  
+                    to make healthcare services easy to access anytime and anywhere.  
+                    We connect patients with healthcare professionals.
+                </div>
+
+            </nav>
+        </section>
+
+        <section>
+
+
+
+        <section>
+            <div class="vid">
+
+         
+                <img src="backraa.webp" class="side-img">
+
+                <div class="center-video">       
+
+                    <video src="HomePageVideo.mp4" autoplay muted loop></video>
+                </div>
+
+                <img src="backraa.webp" class="side-img">
+
+            </div>
+        </section>
+
+        <div class="phakathi">
+            <img src="LOGO.jpg" width="60" style="border-radius:50%">
+            <h3>Tel: 0825638965</h3>
+            <p>Mbombela Branch, Mpumalanga</p>
+        </div>
+
+        </section>
+
+        <section>
+            <div class="questions">
+                <h2 class="headd"> FAQ's </h2>
+
+                <details>
+                    <summary>
+                        <img src="https://png.pngtree.com/png-clipart/20231116/original/pngtree-faq-icon-symbol-photo-png-image_13598182.png" width="130" height="130" style="border-radius:50%;">
+                    </summary>
+
+                    <div class="qs">
+                        <ul>
+                            <li><b>Question:</b> How do I book an appointment?</li>
+                            <li><b>Answer:</b> You can book through our appointment section by selecting a doctor and time.</li>
+                            <li><b>Question:</b> Is my information secure?</li>
+                            <li><b>Answer:</b> Yes, we ensure that all your information is protected and confidential.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+  
+        <section>
+            <div class="pp">
+                <h2 class="headd"> Privacy </h2>
+
+                <details>
+                    <summary>
+                        <img src="https://png.pngtree.com/png-clipart/20231203/original/pngtree-privacy-blue-glossy-web-icon-icons-privacy-photo-png-image_13759447.png" width="130" height="130" style="border-radius:50%;">
+                    </summary>
+
+                    <div class="qs">
+                        <p><em>Your Privacy matters.</em></p>
+
+                        <p>
+                            We are committed to protecting your personal and medical information.
+                            All data is stored securely and handled with strict confidentiality.
+                        </p>
+
+                        <p>
+                            Only you and your authorized healthcare provider can access your records.
+                            We use secure systems to ensure your data remains safe at all times.
+                        </p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+  
+        <footer>
+
+            <div class="footer5">
+
+                <div>
+                    <h4>Contact Us</h4>
+                    <p>0825638965</p>
+                    <p>Info@EhealthConnect</p>
+                    <p>321 Health Street, Nelspruit</p>
+                </div>
+
+                <nav>
+                    <h4>Help</h4>
+                    <p>FAQs</p>
+                    <p>Emergency: 119</p>
+                    <p>Terms & Conditions</p>
+                </nav>
+
+                <nav>
+                    <h4>Navigation</h4>
+                    <div><a href="BestHomepage.html">Home</a></div>
+                    <div><a href="patientsLogin.html">Login</a></div>
+                    <div><a href="Choose.html">Register</a></div>
+                    <div><a href="">Find Doctor</a></div>
+                    
+                    
+                </nav>
+
+                <nav>
+                    <h4 class="follow">Follow Us</h4>
+                    <a href=""><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" width="30"></a>
+                    <a href=""><img src="https://static.vecteezy.com/system/resources/previews/023/741/129/original/tiktok-logo-icon-social-media-icon-free-png.png" width="30"></a>
+                    <a href=""><img src="https://static.vecteezy.com/system/resources/previews/016/716/481/non_2x/facebook-icon-free-png.png" alt="" width="30"></a>
+                </nav>
+
+            </div>
+
+            <div class="rights">
+                © 2026 E-Health Connect. All Rights Reserved
+            </div>
+
+        </footer>
+
+    </body>
+</html>

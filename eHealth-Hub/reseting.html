@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>reset password</title>
+      <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+      <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Roboto", sans-serif;
+        }
+
+        body{
+            
+            background-color: hsla(180, 4%, 87%, 0.614);
+        }
+
+        .Heading{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            background:white;
+            padding:15px 30px;
+            position:relative;
+            width:100%;
+            top:0;
+            z-index:100;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .slogan1{
+            font-size:2rem;
+            color:#0b1c3d;
+        }
+
+        .slogan3{
+            color:green;
+            
+        }
+
+
+        .NaviBar{
+            display:flex;
+            list-style:none;
+            background-color:#1b2a4e;
+            padding: 1.5rem 0 1.5rem 0;
+            margin-top:100px;
+            margin-bottom: 3rem;
+            flex-wrap:wrap;
+        }
+
+        .NaviBar li a{
+            font-size: 1.4rem;
+            color:white;
+            padding:14px 18px;
+            display:block;
+            text-decoration:none;
+            transition: background-color 0.5s ease-in-out;
+        }
+
+        .NaviBar li a:hover{
+            background:white;
+            color:black;
+            border-radius: 10px;
+        }
+.reset-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    margin: auto;
+}
+
+
+.pass1 {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+
+.pass1 h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+
+.input-group input:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 5px rgba(79,172,254,0.5);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color:#1b2a4e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+.login-btn:hover {
+    background: #5179c9;
+    transform: scale(1.02);
+
+}
+
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+
+@media (max-width: 480px) {
+    .pass1 {
+        padding: 20px;
+    }
+
+    .pass1 h1 {
+        font-size: 20px;
+    }
+
+    .login-btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+        
+      </style>
+  </head>
+  <body>
+      <header class="Heading">
+        <div class="logos">
+            <img src="LOGO.jpg" width="70">
+        </div>
+        <div>
+            <h1 class="slogan1">e-Health Connect</h1>
+            <h3 class="slogan3">health-care made easier for you</h3>
+        </div>
+      </header>
+        <ul class="NaviBar">
+            <li><a href="BestHomepage.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li> 
+            <li><a href="Contact-Us.html">Contact Us</a></li>
+            <li><a href="BookAppointment.html">Book Appointment</a></li>
+            <li><a href="doctorLogin.html">Doctor Login</a></li>
+            <li><a href="patientsLogin.html">Patient Login</a></li>
+        </ul>
+    <div class="reset-container">
+
+      <div class="pass1">
+
+        <h1>Reset your password</h1>
+
+        <form id="forgotForm">
+          <div class="login-info">
+
+            <div class="input-group">
+              <input type="text" id="email" name="email" placeholder="Enter Email Address" required>
+              
+            </div>
+
+          </div>
+          <input type="submit" class="login-btn" onclick="forgotPassword()">
+        </form>
+
+      </div>
+
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>

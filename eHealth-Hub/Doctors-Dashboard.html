@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors Dashboard</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', Arial, sans-serif;
+            background: #f4f6f8;
+        }
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 220px;
+            background: #2d3e50;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 0;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.5em;
+            letter-spacing: 1px;
+        }
+        .sidebar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 30px;
+            display: block;
+            transition: background 0.2s;
+        }
+        .sidebar a:hover, #logoutBtn:hover {
+            background: #1a2533;
+        }
+        .main-content {
+            flex: 1;
+            padding: 40px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2em;
+            color: #2d3e50;
+        }
+        .profile {
+            display: flex;
+            align-items: center;
+        }
+        .profile-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #ccc;
+            margin-right: 15px;
+        }
+        .profile-info {
+            line-height: 1.2;
+        }
+        .cards {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 30px;
+            flex: 1 1 200px;
+            min-width: 200px;
+        }
+        .card h3 {
+            margin: 0 0 10px 0;
+            color: #2d3e50;
+        }
+        .card .number {
+            font-size: 2em;
+            color: #007bff;
+        }
+        .section {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            margin-bottom: 20px;
+            color: #2d3e50;
+        }
+        .section table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .section th, .section td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .section th {
+            background: #f4f6f8;
+            font-weight: 700;
+        }
+        #logoutBtn {
+            padding: 10px 20px;
+            background: #2d3e50;
+            color: white;
+            border: none;
+            width: 100px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            position: relative;
+            left: 10px;
+        }
+        @media (max-width: 900px) {
+            .cards {
+                flex-direction: column;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2>Doctor Panel</h2>
+            <a href="Doctors-Dashboard.html">Dashboard</a>
+            <a href="doctorAppointmentView.html">Appointments</a>
+            <a href="#">Messages</a>
+            <a href="Settings.html">Settings</a>
+            <button id="logoutBtn" onclick="logout()">Log Out</button>
+        </nav>
+        <div class="main-content">
+            <div class="header">
+                <h1>Welcome, <i class="doctorName">Loading...</i></h1>
+                <div class="profile">
+                    <img id="profileImg" class="profile-img" src="default.png">
+                    <div class="profile-info">
+                        <strong id="doctorName">Loading...</strong><br>
+                        <span id="doctorDiscipline"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Today's Appointments</h3>
+                    <div class="number" id="todayAppointments">0</div>
+                </div>
+
+                <div class="card">
+                    <h3>Total Patients</h3>
+                    <div class="number" id="totalPatients">0</div>
+                </div>
+
+                <div class="card">
+                    <h3>Pending Messages</h3>
+                    <div class="number" id="pendingMessages">0</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Today's Appointments</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Patient</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsTable"></tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>Patient Statistics</h2>
+                <p>Graphical statistics can be embedded here (e.g., using Chart.js or similar libraries).</p>
+            </div>
+        </div>
+    </div>
+    <script src="doctorDashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Pickup</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+
+        body {
+            background-color: hsla(180, 4%, 87%, 0.614);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .container h2 {
+            margin-bottom: 20px;
+            color: #1b2a4e;
+            font-size: 24px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .input-box input,
+        .input-box select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-box input:focus,
+        .input-box select:focus {
+            border-color: #1b2a4e;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1b2a4e;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #385a9e;
+        }
+
+        .medication-list {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .medication-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .medication-item input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Medication Pickup</h2>
+        <p>Select the medications you want to pick up and confirm your details.</p>
+
+        <form id="pickupForm">
+            <div class="input-box">
+                <label for="patientName">Patient Name</label>
+                <input type="text" id="patientName" required>
+            </div>
+
+            <div class="input-box">
+                <label for="patientID">Patient ID</label>
+                <input type="text" id="patientID" required>
+            </div>
+
+            <div class="medication-list">
+                <label>Available Medications</label>
+
+                <!-- Pain Relief & Anti-inflammatory -->
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1b2a4e;">Pain Relief & Anti-inflammatory</h3>
+                <div class="medication-item">
+                    <input type="checkbox" id="med1" value="Aspirin">
+                    <label for="med1">Aspirin - 100mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med2" value="Ibuprofen">
+                    <label for="med2">Ibuprofen - 200mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med3" value="Paracetamol">
+                    <label for="med3">Paracetamol - 500mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med4" value="Naproxen">
+                    <label for="med4">Naproxen - 250mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med5" value="Diclofenac">
+                    <label for="med5">Diclofenac - 50mg</label>
+                </div>
+
+                <!-- Antibiotics -->
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1b2a4e;">Antibiotics</h3>
+                <div class="medication-item">
+                    <input type="checkbox" id="med6" value="Amoxicillin">
+                    <label for="med6">Amoxicillin - 500mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med7" value="Azithromycin">
+                    <label for="med7">Azithromycin - 250mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med8" value="Ciprofloxacin">
+                    <label for="med8">Ciprofloxacin - 500mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med9" value="Doxycycline">
+                    <label for="med9">Doxycycline - 100mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med10" value="Metronidazole">
+                    <label for="med10">Metronidazole - 400mg</label>
+                </div>
+
+                <!-- Cardiovascular -->
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1b2a4e;">Cardiovascular</h3>
+                <div class="medication-item">
+                    <input type="checkbox" id="med11" value="Amlodipine">
+                    <label for="med11">Amlodipine - 5mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med12" value="Lisinopril">
+                    <label for="med12">Lisinopril - 10mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med13" value="Metoprolol">
+                    <label for="med13">Metoprolol - 50mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med14" value="Atorvastatin">
+                    <label for="med14">Atorvastatin - 20mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med15" value="Warfarin">
+                    <label for="med15">Warfarin - 5mg</label>
+                </div>
+
+                <!-- Respiratory -->
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1b2a4e;">Respiratory</h3>
+                <div class="medication-item">
+                    <input type="checkbox" id="med16" value="Albuterol">
+                    <label for="med16">Albuterol Inhaler - 90mcg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med17" value="Montelukast">
+                    <label for="med17">Montelukast - 10mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med18" value="Fluticasone">
+                    <label for="med18">Fluticasone Nasal Spray - 50mcg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med19" value="Prednisone">
+                    <label for="med19">Prednisone - 20mg</label>
+                </div>
+
+                <!-- Gastrointestinal -->
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1b2a4e;">Gastrointestinal</h3>
+                <div class="medication-item">
+                    <input type="checkbox" id="med20" value="Omeprazole">
+                    <label for="med20">Omeprazole - 20mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med21" value="Loperamide">
+                    <label for="med21">Loperamide - 2mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med22" value="Metoclopramide">
+                    <label for="med22">Metoclopramide - 10mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med23" value="Simethicone">
+                    <label for="med23">Simethicone - 125mg</label>
+                </div>
+
+                <!-- Mental Health -->
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1b2a4e;">Mental Health</h3>
+                <div class="medication-item">
+                    <input type="checkbox" id="med24" value="Sertraline">
+                    <label for="med24">Sertraline - 50mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med25" value="Escitalopram">
+                    <label for="med25">Escitalopram - 10mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med26" value="Alprazolam">
+                    <label for="med26">Alprazolam - 0.5mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med27" value="Lorazepam">
+                    <label for="med27">Lorazepam - 1mg</label>
+                </div>
+
+                <!-- Diabetes -->
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1b2a4e;">Diabetes</h3>
+                <div class="medication-item">
+                    <input type="checkbox" id="med28" value="Metformin">
+                    <label for="med28">Metformin - 500mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med29" value="Glipizide">
+                    <label for="med29">Glipizide - 5mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med30" value="Insulin Glargine">
+                    <label for="med30">Insulin Glargine - 100IU/ml</label>
+                </div>
+
+                <!-- Vitamins & Supplements -->
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1b2a4e;">Vitamins & Supplements</h3>
+                <div class="medication-item">
+                    <input type="checkbox" id="med31" value="Vitamin D3">
+                    <label for="med31">Vitamin D3 - 1000IU</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med32" value="Multivitamin">
+                    <label for="med32">Multivitamin Complex</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med33" value="Calcium">
+                    <label for="med33">Calcium Carbonate - 500mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med34" value="Iron">
+                    <label for="med34">Iron Supplement - 65mg</label>
+                </div>
+
+                <!-- Other Common Medications -->
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #1b2a4e;">Other Common Medications</h3>
+                <div class="medication-item">
+                    <input type="checkbox" id="med35" value="Hydrochlorothiazide">
+                    <label for="med35">Hydrochlorothiazide - 25mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med36" value="Levothyroxine">
+                    <label for="med36">Levothyroxine - 50mcg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med37" value="Allopurinol">
+                    <label for="med37">Allopurinol - 100mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med38" value="Furosemide">
+                    <label for="med38">Furosemide - 40mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med39" value="Diphenhydramine">
+                    <label for="med39">Diphenhydramine - 25mg</label>
+                </div>
+                <div class="medication-item">
+                    <input type="checkbox" id="med40" value="Cetirizine">
+                    <label for="med40">Cetirizine - 10mg</label>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <label for="pickupDate">Pickup Date</label>
+                <input type="date" id="pickupDate" required>
+            </div>
+
+            <button type="submit">Confirm Pickup</button>
+        </form>
+    </div>
+
+    <script>
+        async function loadPatients() {
+            const { data: { user } } = await client.auth.getUser();
+
+            const { data, error } = await client
+                .from("patients")
+                .select("id, name, surname")
+                .eq("doctor_id", user.id);
+
+            const select = document.getElementById("patientSelect");
+            select.innerHTML = "<option value=''>Select Patient</option>";
+
+            data.forEach(p => {
+                const option = document.createElement("option");
+                option.value = p.id;
+                option.textContent = p.name + " " + p.surname;
+                select.appendChild(option);
+            });
+        }
+    </script>
+</body>
+</html>

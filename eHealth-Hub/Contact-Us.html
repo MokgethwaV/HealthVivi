@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Roboto", sans-serif;
+        }
+
+        body{
+            
+            background-color: hsla(180, 4%, 87%, 0.614);
+        }
+
+        .Heading{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            background:white;
+            padding:15px 30px;
+            position:relative;
+            width:100%;
+            top:0;
+            z-index:100;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .slogan1{
+            font-size:2rem;
+            color:#0b1c3d;
+        }
+
+        .slogan3{
+            color:green;
+            
+        }
+
+
+        .NaviBar{
+            display:flex;
+            list-style:none;
+            background-color:#1b2a4e;
+            padding: 1.5rem 0 1.5rem 0;
+            margin-top:100px;
+            flex-wrap:wrap;
+        }
+
+        .NaviBar li a{
+            font-size: 1.4rem;
+            color:white;
+            padding:14px 18px;
+            display:block;
+            text-decoration:none;
+            transition: background-color 0.5s ease-in-out;
+        }
+
+        .NaviBar li a:hover{
+            background:white;
+            color:black;
+            border-radius: 10px;
+        }
+
+
+        .ConnectInfo{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-top:20px;
+            padding:40px;
+            background:rgba(25, 100, 59, 0.8);
+            color:white;
+            flex-wrap:wrap;
+        }
+        .cuts {
+          display: flex;
+          justify-content: center;
+          gap: 40px;
+          flex-wrap: wrap;
+          margin: 40px auto 100px auto;
+      }
+
+      .cut {
+          background-color: white;
+          padding: 15px;
+          border-radius: 15px;
+          width: 200px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+          transition: 0.3s ease;
+          cursor: pointer;
+          border-style: solid;
+          border-width: 1px;
+          border: none;
+          box-shadow: 3px 3px 20px black;
+      }
+      .cut:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+              .footer5{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:space-between;
+            background:#0b1c3d;
+            color:white;
+            padding:30px;
+        }
+
+        .footer5 nav, .footer5 div{
+            margin:10px;
+        }
+
+        .footer5 a{
+            color:white;
+            margin-left: 2rem;
+            text-decoration:none;
+        }
+
+        .footer5 a:hover{
+            text-decoration:underline;
+        }
+        .footer5 nav .follow{
+            margin-bottom: 1rem;
+        }
+        .footer5  h4 ,.footer5 nav div a{
+            font-size: 1.3rem;
+            margin-bottom: 1.3rem;
+            
+        }
+        .footer5 nav div a:hover{
+            text-decoration: none;
+            background-color:white ;
+            padding: 5px;
+            color: black;
+            border-radius: 10px;
+        }
+        .footer5 p{
+            
+            font-size: 1.2rem;
+        }
+        
+        .rights{
+            text-align:center;
+            background:#06122b;
+            color:white;
+            padding:10px;
+        }
+        .contactinfo{
+          margin-top: 1.5rem;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .contactinfo p{
+          font-size: 1.3rem;
+        }
+
+    </style>
+</head>
+<body>
+      <header class="Heading">
+          <div class="logos">
+              <img src="LOGO.jpg" width="70">
+          </div>
+          <div>
+              <h1 class="slogan1">e-Health Connect</h1>
+              <h3 class="slogan3">health-care made easier for you</h3>
+          </div>
+      </header>
+      <ul class="NaviBar">
+          <li><a href="BestHomepage.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li> 
+          <li><a href="#">Contact Us</a></li>
+          
+          <li><a href="doctorLogin.html">Doctor Login</a></li>
+          <li><a href="patientsLogin.html">Patient Login</a></li>
+      </ul>
+    <div class="contactinfo">
+        <h1>CONTACT-US</h1>
+        <P>Have questions or need help? reach our team for assistance.</P>
+    </div>
+    <div class="cuts">
+
+        <div class="cut">
+          <div class="icon"><img src="https://static.vecteezy.com/system/resources/previews/002/261/151/original/phone-icon-symbol-sign-isolate-on-white-background-illustration-free-vector.jpg" alt="Phone" style="height: 50px; border-radius: 25px;" ></div>
+          <h2>Phone</h2>
+          <p>0720672167</p>
+        </div>
+
+        <div class="cut">
+          <div class="icon"><img src="https://static.vecteezy.com/system/resources/previews/049/354/291/non_2x/office-hours-icon-vector.jpg" alt="Office" height="60px"></div>
+          <h2>Office Hours</h2>
+          <p>Monday-Friday:08:00am-17:00pm</p>
+          <p>Saturday-Sunday:08:00am-15:00pm</p>
+          <p>Public Holidays:09:00am-14:00</p>
+        </div>
+
+        <div class="cut">
+          <div class="icon"><img src="https://freepngimg.com/thumb/logo/64701-logo-email-business-address-free-hd-image.png" alt="icon" style="height: 50px;"></div>
+          <h2>Email</h2>
+          <p>E-Health Connect Hub@gmail.co.za </p>
+        </div>
+
+        <div class="cut">
+            <div class="icon"><img src="https://png.pngtree.com/png-vector/20250428/ourlarge/pngtree-office-location-icon-for-workspace-design-apps-setup-tools-business-premises-vector-png-image_16136671.png" alt="Location" style="height: 50px; border-radius: 25px;"></div>
+            <h2>Office Location</h2>
+            <p>645 Connect-Hub</p>
+            <p>Pretoria 0122</p>
+            <p>South Africa</p>
+
+        </div>
+
+    </div>
+<footer>
+
+            <div class="footer5">
+
+                <div>
+                    <h4>Contact Us</h4>
+                    <p>0825638965</p>
+                    <p>Info@EhealthConnect</p>
+                    <p>321 Health Street, Nelspruit</p>
+                </div>
+
+                <nav>
+                    <h4>Help</h4>
+                    <p>FAQs</p>
+                    <p>Emergency: 119</p>
+                    <p>Terms & Conditions</p>
+                </nav>
+
+                <nav>
+                    <h4>Navigation</h4>
+                    <div><a href="BestHomepage.html">Home</a></div>
+                    <div><a href="patientLogin.html">Login</a></div>
+                    <div><a href="Choose.html">Register</a></div>
+                    <div><a href="">Find Doctor</a></div>
+                    
+                    
+                </nav>
+
+                <nav>
+                    <h4 class="follow">Follow Us</h4>
+                    <a href=""><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" width="30"></a>
+                    <a href=""><img src="https://static.vecteezy.com/system/resources/previews/023/741/129/original/tiktok-logo-icon-social-media-icon-free-png.png" width="30"></a>
+                    <a href=""><img src="https://static.vecteezy.com/system/resources/previews/016/716/481/non_2x/facebook-icon-free-png.png" alt="" width="30"></a>
+                </nav>
+
+            </div>
+
+            <div class="rights">
+                © 2026 E-Health Connect. All Rights Reserved
+            </div>
+
+        </footer>
+
+
+</body>
+</html>

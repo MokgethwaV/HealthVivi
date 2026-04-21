@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient registration</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body{
+            background-color:hsla(180,4%,87%,0.614);
+        }
+        .container{
+            max-width: 700px;
+            margin: auto;
+            width: 100%;
+            background-color: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+        }
+        .container .title{
+            font-size: 30px;
+            font-weight: 500;
+            position: relative;
+        }
+        .container .title::before{
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 3px;
+            width: 30px;
+            background: #9b59b6;
+        }
+        .container form .user-details{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 20px 0 12px 0;
+            
+            
+        }
+        form .input-box{
+            margin-bottom: 15px;
+            width: calc(100% / 2 - 20px);
+            
+        }
+        .input-box .details{
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+            
+            
+        }
+        form .user-details .input-box input{
+            height: 45px;
+            width: 100%;
+            outline: none;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            padding-left: 15px;
+            font-size: 16px;
+            border-bottom-width: 3px;
+            transition:  all 0.3s ease;
+        }
+        form .user-details .input-box input:focus,
+        form .user-details .input-box input:valid{
+            border-color: blue;
+        }
+        .gender-details {
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .gender-details .gender-title{
+            font-size: 16px;
+            font-weight: 600;
+            color: #1b2a4e;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .category{
+            display: flex;
+            width: 100%;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .gender-details .category label{
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .gender-details .category label:hover{
+            border-color: #1b2a4e;
+            background: #f8f9fa;
+        }
+
+        .gender{
+            font-size: 15px;
+            color: #555;
+        }
+
+        .dot{
+            display: none;
+        }
+
+        .gender-details .category label::before{
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            margin-right: 12px;
+            transition: all 0.3s ease;
+        }
+
+        #dot-1:checked ~ .category label[for="dot-1"],
+        #dot-2:checked ~ .category label[for="dot-2"],
+        #dot-3:checked ~ .category label[for="dot-3"]{
+            border-color: #1b2a4e;
+            background: rgba(27, 42, 78, 0.05);
+        }
+
+        #dot-1:checked ~ .category label[for="dot-1"]::before,
+        #dot-2:checked ~ .category label[for="dot-2"]::before,
+        #dot-3:checked ~ .category label[for="dot-3"]::before{
+            border-color: #1b2a4e;
+            background: #1b2a4e;
+            box-shadow: inset 0 0 0 4px white;
+        }
+
+        input[type="radio"]{
+            display: none;
+        }
+        .button{
+            height: 45px;
+            margin: 45px 0;
+
+        }
+        form .button input{
+            height: 100%;
+            width: 100%;
+            outline: none;
+            color: #fff;
+            background: rgb(9, 39, 47);
+            border: none;
+            font-size: 18px;
+            letter-spacing: 1px;
+            font-weight: 500;
+            border-radius: 5px;
+        }
+        form .button input:hover{
+            background:rgba(0,0,0,0.1);
+        }
+        @media(max-width:584px){
+            .container{
+                max-width: 100%;
+                max-height: 100%;               
+            }
+
+            form .input-box{
+            margin-bottom: 15px;
+            width: 100%;
+            }
+            .category{
+            
+            width: 100%;
+            }
+            .container form .user-details{
+                max-height: 300px;
+                overflow-y:scroll ;
+            }
+            .user-details::-webkit-scrollbar{
+                width: 0;
+            }
+            
+        }
+        @media(max-height:584px) {
+                .container{
+                    max-height: 100%;
+                    overflow-y:scroll ;
+                }
+                .input-box{
+                    max-height: 100%;
+                }
+                .container form .user-details{
+                   max-height: 50%; 
+                   overflow-y:scroll ;
+                }
+                .gender-details{
+                    max-height: 100%;
+                    
+                }
+            }
+            @media(max-height:980px) {
+                .container{
+                    max-height: 100%;
+                    overflow-y:scroll ;
+                }
+                .input-box{
+                    max-height: 100%;
+                }
+                .container form .user-details{
+                   max-height: 50%; 
+                   overflow-y:scroll ;
+                  
+                }
+                .gender-details{
+                    max-height: 100%;
+                    
+                }
+            }
+
+    </style>
+
+
+</head>
+<body>
+    
+    <div class="container">
+        <div class="title">Patient Registration</div>
+            <form action="">
+                <div class="user-details">
+
+                    <div class="input-box">
+                        <span class="details">First name</span>
+                        <input type="text" id="name" placeholder="i.e John" required>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Surname</span>
+                        <input type="text" id="surname" placeholder="i.e Doe" required>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Date of Birth</span>
+                        <input type="date" id="date_of_birth" placeholder="i.e 01/01/2020">
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">ID number</span>
+                        <input type="text" id="id_number" placeholder="i.e 0000000000000" required maxlength="13">
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Title</span>
+                        <input type="text" id="title" placeholder="i.e Mr. / Ms / Miss/ Mrs" required maxlength="4">
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Phone number</span>
+                        <input type="text" id="phone" placeholder="Cell phone Number" required maxlength="10">
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Prefered Languege</span>
+                        <input type="text" id="languege" placeholder="i.e English / Siswati / isiZulu /etc" required>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Email Address</span>
+                        <input type="email" id="email" placeholder="Email Address" required minlength="5">
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details" >Address</span>
+                        <input type="text" id="address1" placeholder="Address Line 1" required >
+                        <input type="text" id="address2" placeholder="Address Line 2" required>
+                        <input type="text" id="address3" placeholder="Address Line 3" >
+                        <input type="text" id="postalCode" placeholder="Postal Code" required>
+                    </div>
+                    <div class="input-box">
+                        <span class="details">Province</span>
+                        <input type="text" id="province" placeholder="i.e Mpumalanga" required>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Password</span>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="details">Confirm Password</span>
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" required >
+                    </div>
+
+                </div>
+
+                <div class="gender-details">
+                    <input type="radio" name="gender" id="dot-1" value="Male">
+                    <input type="radio" name="gender" id="dot-2" value="Female">
+                    <input type="radio" name="gender" id="dot-3" value="Prefer not to say">
+                    <span class="gender-title">Gender</span>
+                    <div class="category">
+                        <label for="dot-1">
+                            <span class="dot one"></span>
+                            <span class="gender">Male</span>
+                        </label>
+
+                        <label for="dot-2">
+                            <span class="dot two"></span>
+                            <span class="gender">Female</span>
+                        </label>
+
+                        <label for="dot-3">
+                            <span class="dot three"></span>
+                            <span class="gender">Prefer not to say</span>
+                        </label><fieldset>
+                <legend><h3>Medical Information</h3></legend>
+
+                <label>Known Allergies :</label>
+                <input type="text" name="Allergies"><br>
+
+                <label>Current Medication :</label>
+                <input type="text" name="Medication"><br>
+
+                <label>Past Medical Conditions :</label>
+                <input type="text" name="Conditions"><br>
+
+                <label>Chronic illness (if any):</label>
+                <input type="text" name="chronic"><br>
+
+                <label>Previous Surgeries (if any) :</label>
+                <input type="text" name="Surgeries"><br>
+
+                <label>Blood group (Optional):</label>
+                <input type="text" name="BG"><br>
+
+                <label>Disability (if any) :</label>
+                <input type="text" name="Disability"><br>
+
+            </fieldset>
+</fieldset>
+
+            <fieldset>
+                <legend><h3>Consent and Agreement Section</h3></legend>
+
+                <input type="checkbox" required>
+                <label>I consent to receive medical treatment and healthcare services
+                    from registered public and private doctors on this platform.
+                </label><br>
+
+                <input type="checkbox" required>
+                <label>I agree that my personal and medical information may be stored securely
+                    and used only for healthcare purposes.
+                </label><br>
+
+                <input type="checkbox" required>
+                <label>I have read and agree to the Terms and Conditions and privacy Policy
+                    of this platform .
+                </label><br>
+
+                <input type="checkbox" required>
+                <label>I confirm that the Information i have provided is true and correct 
+                    to the best of my knowledge .
+                </label><br>
+
+            </fieldset>
+
+
+
+
+                    </div>
+
+                </div>
+                <div class="button">
+                    <input type="submit" value="Register">
+                </div>
+            </form>
+        </div>    
+
+    </div>
+    <script src="PatientRegister.js"></script>
+</body>
+</html>
